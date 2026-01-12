@@ -1,4 +1,4 @@
-name: Deploy to ISPmanager Server
+name: Deploy via FTP (Active Mode)
 
 on:
   push:
@@ -19,7 +19,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          security: loose
+          protocol: ftp           # Явно указываем обычный FTP
+          port: 21
+          security: loose         # Разрешаем без шифрования
+          active-mode: true       # <--- ВАЖНО: Включаем активный режим
           exclude: |
             **/.git*
             **/.git*/**
