@@ -1,4 +1,4 @@
-name: Deploy via FTP (Port 21)
+name: Deploy via FTP (Safe Sync)
 
 on:
   push:
@@ -19,12 +19,20 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          port: 21                # Порт, который вы открыли
+          
+          # Настройки FTP
+          port: 21
           protocol: ftp
-          security: loose         # Разрешаем старые сертификаты
-          active-mode: true       # Активный режим (помогает пробиться через фаерволы)
+          security: loose
+          active-mode: true
+          server-dir: ./
+          
+          # ВАЖНО: Список того, что роботу ЗАПРЕЩЕНО трогать
+          # Он не будет удалять и не будет обновлять эти папки/файлы
           exclude: |
             **/.git*
             **/.git*/**
             **/.github*/**
             config.php
+            KG_INFO/**
+            archive/**
