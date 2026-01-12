@@ -1,4 +1,4 @@
-name: Deploy via FTP (Active Mode)
+name: Deploy via FTP (Port 21)
 
 on:
   push:
@@ -19,10 +19,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp           # Явно указываем обычный FTP
-          port: 21
-          security: loose         # Разрешаем без шифрования
-          active-mode: true       # <--- ВАЖНО: Включаем активный режим
+          port: 21                # Порт, который вы открыли
+          protocol: ftp
+          security: loose         # Разрешаем старые сертификаты
+          active-mode: true       # Активный режим (помогает пробиться через фаерволы)
           exclude: |
             **/.git*
             **/.git*/**
